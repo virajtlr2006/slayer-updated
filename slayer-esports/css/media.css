@@ -1,0 +1,21 @@
+.mgrid{columns:3 260px;column-gap:14px}
+.mph{break-inside:avoid;margin:0 0 14px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.mph:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(7,22,56,.1)}
+.mph button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.mph img{width:100%;height:auto;display:block}
+.mph figcaption{padding:10px 14px;font-size:14px;color:var(--text)}
+.mph figcaption b{display:block;color:var(--navy);font:700 18px 'Barlow Condensed',sans-serif}
+.vgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.vcard{background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.vcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(7,22,56,.1)}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#0d1b3a;cursor:pointer;overflow:hidden}
+.vthumb img,.vthumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(39,137,232,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.vthumb:hover .vplay{transform:translate(-50%,-50%) scale(1.08)}
+.vframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.vinfo{padding:14px 16px}.vinfo h3{font-size:20px;color:var(--navy)}.vinfo p{font-size:14px;margin-top:4px}
+.lb{position:fixed;inset:0;background:rgba(5,12,30,.92);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.lb img{max-width:min(1100px,92vw);max-height:78vh;object-fit:contain}
+.lb p{color:#dbe6f5;margin-top:12px;text-align:center}
+.lb button{position:absolute;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;line-height:1;padding:10px 16px}
+.lb-x{top:10px;right:14px}.lb-p{left:8px;top:50%}.lb-n{right:8px;top:50%}

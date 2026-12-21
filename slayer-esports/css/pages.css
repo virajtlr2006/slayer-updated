@@ -1,0 +1,50 @@
+.page-hero{background:linear-gradient(180deg,#eef4fb,var(--bg));padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.page-hero h1{font-size:clamp(36px,5vw,64px);margin:8px 0 14px}
+.page-hero p{max-width:620px}
+.page{padding:40px 0 20px}
+.page h2.h-sm,.h-sm{font:700 22px 'Barlow Condensed';color:var(--navy);text-transform:uppercase;margin:22px 0 8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--white);border:1px solid var(--line);padding:24px;transition:transform .25s,box-shadow .25s}
+a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(7,22,56,.1)}
+.card i{color:var(--blue);font-size:28px;margin-bottom:10px}
+.card h3{font-size:22px;color:var(--navy);margin-bottom:6px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.ph.wide{aspect-ratio:16/9;width:100%}.ph.tall{aspect-ratio:4/5;width:100%}.ph.sq{aspect-ratio:1;width:100%}
+.profile{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:40px}
+.pstats{display:flex;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.pstats div{background:var(--white);border:1px solid var(--line);padding:12px 22px;text-align:center}
+.pstats strong{display:block;font:700 28px 'Barlow Condensed';color:var(--navy)}
+.pstats span{font:400 13px 'Barlow Condensed';text-transform:uppercase}
+.profile .socials{margin-bottom:24px}
+.video-ph{aspect-ratio:16/9;background:#e9eff7;border:1px dashed #b8c7da;display:flex;align-items:center;justify-content:center;color:var(--muted);font:600 14px 'Barlow Condensed';gap:10px}
+.note{background:var(--lblue);border-left:3px solid var(--blue);padding:12px 16px;margin:18px 0;font-size:14px}
+form.form{display:grid;gap:16px;max-width:680px;background:var(--white);border:1px solid var(--line);padding:28px}
+.field label{display:block;font:600 14px 'Barlow Condensed';color:var(--navy);text-transform:uppercase;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);background:var(--bg);font:inherit;color:var(--navy)}
+.field input[aria-invalid=true],.field select[aria-invalid=true],.field textarea[aria-invalid=true]{border-color:#c0392b}
+.field.chk label{display:flex;gap:10px;text-transform:none;font:400 14px 'Barlow'}.field.chk input{width:auto}
+.err{display:block;color:#b02a1c;font-size:13px;min-height:0}
+.form-msg{padding:0;font-size:14px}.form-msg.ok,.form-msg.bad{padding:12px 14px}
+.form-msg.ok{background:#e6f4ea;color:#1b5e3a}.form-msg.bad{background:#fdecea;color:#8a1f12}
+.legal p,.legal li{margin-bottom:10px;max-width:760px}.legal ul{padding-left:20px}
+.contact-list{list-style:none;display:grid;gap:10px;margin:14px 0}.contact-list i{color:var(--blue);width:26px}
+.quote{border-left:3px solid var(--blue);padding:6px 16px;margin:14px 0;font:italic 600 22px 'Barlow Condensed',sans-serif;color:var(--navy)}
+.pinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+.pinfo div{background:var(--white);border:1px solid var(--line);padding:10px 14px}
+.pinfo dt{font:600 12px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--muted)}
+.pinfo dd{font:600 18px 'Barlow Condensed',sans-serif;color:var(--navy);overflow-wrap:anywhere}
+main.bg-page{position:relative}
+main.bg-page.has-bg::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg-img) right center/cover no-repeat;opacity:.28;pointer-events:none}
+main.bg-page .page p{color:#3b5170}
+main.bg-page{position:relative}
+main.bg-page.has-bg::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bg-img) right center/cover no-repeat;opacity:.28;pointer-events:none}
+main.bg-page .page p{color:#3b5170}
+main.bg-page .page-hero{background:transparent;border-bottom-color:transparent}
+.site-footer{position:relative;background:var(--bg)}
+body:has(main.bg-page) .site-header{background:rgba(247,250,253,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+main.bg-page .page-hero{background:transparent;border-bottom-color:transparent}
+.news-card{padding:0;overflow:hidden}
+.news-card>h3,.news-card>p{padding:0 24px}
+.news-card>h3{margin-top:20px}
+.news-card>p:last-child{padding-bottom:24px}
+.news-img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}

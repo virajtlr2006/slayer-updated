@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — Slayer Esports</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css">
+<style>
+body.admin{background:#f3f6fb;min-height:100vh;color:var(--navy)}
+[hidden]{display:none!important}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(rgba(247,250,253,.5),rgba(247,250,253,.5)),url(assets/images/mountain-bg.png) right center/cover no-repeat,var(--bg)}
+.login-card{width:min(420px,100%);background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 24px 60px rgba(7,22,56,.14);padding:38px 34px;text-align:center}
+.login-card .logo-text{display:block;font:400 38px 'Permanent Marker',cursive;color:var(--navy);transform:skewX(-8deg);line-height:1}
+.login-card .logo-text i{font-style:normal;color:var(--blue);margin-left:8px;font-family:serif}
+.login-card .tag{display:block;margin:10px 0 24px;font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.35em;color:var(--blue);text-transform:uppercase}
+.login-card form{display:grid;gap:16px;text-align:left}
+.alt{margin-top:14px;font-size:14px;text-align:center}.alt a{color:var(--blue);text-decoration:none;font-weight:600}.alt a:hover{text-decoration:underline}
+.login-card .a-btn{justify-content:center;width:100%;padding:12px}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#b9cbe4;display:flex;flex-direction:column;padding:22px 14px;position:sticky;top:0;height:100vh}
+.brand{font:400 30px 'Permanent Marker',cursive;color:#fff;transform:skewX(-8deg);padding:0 10px 4px;line-height:1}
+.brand i{font-style:normal;color:#5aa9f2;margin-left:6px;font-family:serif}
+.brand-sub{display:block;padding:0 10px 22px;font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.35em;color:#7e96b8;text-transform:uppercase}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side button,.side a{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-left:3px solid transparent;background:none;color:#b9cbe4;font:600 15px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;cursor:pointer;text-align:left;text-decoration:none}
+.side button:hover,.side a:hover{background:rgba(255,255,255,.07);color:#fff}
+.side button.on{background:rgba(39,137,232,.22);color:#fff;border-left-color:#5aa9f2}
+.side i{width:18px;text-align:center}
+.who{font-size:12px;color:#7e96b8;padding:0 14px 6px;overflow-wrap:anywhere}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font:700 28px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#tools{display:flex;gap:10px;flex-wrap:wrap}
+.content{padding:24px 28px 48px}
+.a-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:600 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:background .2s}
+.a-btn:hover{background:var(--navy2)}.a-btn.ghost{background:#fff;color:var(--navy)}.a-btn.ghost:hover{background:var(--lblue)}
+.ib{width:32px;height:32px;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:4px;cursor:pointer;font-size:13px}
+.ib:hover{border-color:var(--blue);color:var(--blue)}.ib.danger:hover{border-color:#c0392b;color:#c0392b}.ib:disabled{opacity:.3;cursor:default;border-color:var(--line);color:var(--navy)}
+.card-t{background:#fff;border:1px solid var(--line);border-radius:6px;overflow-x:auto;box-shadow:0 4px 16px rgba(7,22,56,.05)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;color:#33496a}
+.tbl th{background:#f6f9fd;text-align:left;padding:12px 14px;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px 14px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}.tbl tbody tr:hover td{background:#fafcff}
+.wrapc{max-width:360px;overflow-wrap:anywhere}
+.two strong{display:block;color:var(--navy);font-size:15px}.two span{color:var(--muted);font-size:13px}
+.acts{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+.th{width:44px;height:44px;object-fit:cover;border:1px solid var(--line);background:#eef3f9;border-radius:4px;display:block}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--lblue);color:#1c6cc0;font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+select.st{padding:5px 10px;border-radius:999px;border:1px solid var(--line);font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;background:#fff}
+select.st-new{background:#e8f3fd;color:#1c6cc0;border-color:#bcd9f6}select.st-reviewing{background:#fff4de;color:#996300;border-color:#f3dba5}
+select.st-accepted{background:#e3f5ea;color:#1b6e3e;border-color:#b5e0c6}select.st-rejected{background:#fdeaea;color:#a12626;border-color:#f1bcbc}
+.empty{background:#fff;border:1px dashed var(--line);padding:48px;text-align:center;color:var(--muted);border-radius:6px}
+.muted{color:var(--muted)}
+.tbl tr.drag{cursor:grab}.tbl tr.dragging{opacity:.35}.tbl tr.over td{border-top:2px solid var(--blue)}
+.grip{color:#9fb1c8;margin-right:6px;cursor:grab}.hint{align-self:center;font-size:13px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(7,22,56,.55);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+.mbox{background:#fff;width:min(780px,100%);border-radius:8px;padding:28px;position:relative}
+.mx{position:absolute;right:14px;top:10px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted)}
+.mform{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.mform .full{grid-column:1/-1}
+.mt{font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:4px}
+.mform .btns2{display:flex;gap:10px}
+.pgrid{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.pitem{width:120px;border:1px solid var(--line);padding:6px;font-size:12px;overflow-wrap:anywhere;background:#fff;border-radius:4px}
+.pitem img{width:100%;height:74px;object-fit:cover;background:#eef3f9;margin-bottom:4px}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{flex-direction:row;overflow-x:auto}.side button,.side a{width:auto;white-space:nowrap}.side-foot{flex-direction:row;margin-top:10px}.mform{grid-template-columns:1fr}.content,.top{padding-left:14px;padding-right:14px}}
+</style></head>
+<body class="admin" data-root="">
+<div class="login-wrap" id="loginWrap"><div class="login-card">
+<span class="logo-text">SLAYER<i>侍</i></span><span class="tag">Admin panel</span>
+<form id="login"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="username" placeholder="you@example.com" required autofocus></div><div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="Your password" required></div><button class="a-btn" type="submit">Log in</button><p class="form-msg" id="lmsg"></p></form>
+<p class="alt" id="alt"><a href="#" id="toForgot">Forgot password?</a></p>
+<form id="forgot" hidden><p class="muted" style="font-size:14px">Enter your admin email. We will email you a link to set a new password.</p><div class="field"><label for="fem">Email</label><input id="fem" type="email" autocomplete="username" placeholder="you@example.com" required></div><button class="a-btn" type="submit">Send reset link</button><p class="form-msg" id="fmsg"></p><p class="alt"><a href="#" id="toLogin">Back to login</a></p></form>
+<form id="reset" hidden><p class="muted" style="font-size:14px">Choose a new password (at least 10 characters).</p><div class="field"><label for="rp1">New password</label><input id="rp1" type="password" autocomplete="new-password" required></div><div class="field"><label for="rp2">Repeat new password</label><input id="rp2" type="password" autocomplete="new-password" required></div><button class="a-btn" type="submit">Set new password</button><p class="form-msg" id="rmsg"></p></form>
+</div></div>
+<div class="shell" id="panel" hidden>
+<aside class="side"><div class="brand">SLAYER<i>侍</i></div><span class="brand-sub">Admin</span>
+<nav>
+<button data-tab="applications"><i class="fa-solid fa-inbox"></i>Applications</button>
+<button data-tab="messages"><i class="fa-solid fa-envelope"></i>Messages</button>
+<button data-tab="news"><i class="fa-solid fa-newspaper"></i>News</button>
+<button data-tab="achievements"><i class="fa-solid fa-trophy"></i>Achievements</button>
+<button data-tab="photos"><i class="fa-solid fa-images"></i>Photos</button>
+<button data-tab="videos"><i class="fa-solid fa-video"></i>Videos</button>
+<button data-tab="highlights"><i class="fa-solid fa-bolt"></i>Highlights</button>
+<button data-tab="players"><i class="fa-solid fa-users"></i>Players</button>
+<button data-tab="account"><i class="fa-solid fa-user-gear"></i>Account</button></nav>
+<div class="side-foot"><span class="who" id="who"></span><a href="index.html"><i class="fa-solid fa-arrow-up-right-from-square"></i>View website</a><button id="logout" type="button"><i class="fa-solid fa-right-from-bracket"></i>Log out</button></div></aside>
+<section><header class="top"><h1 id="title"></h1><div id="tools"></div></header><div class="content" id="view"></div></section>
+</div>
+<div class="modal" id="modal" hidden><div class="mbox"><button class="mx" id="mx" type="button" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
+<script>
+const $ = s => document.querySelector(s); let CUR = "applications";
+const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+async function api(p, o = {}) {
+  const r = await fetch("api/admin/" + p, { ...o, headers: { "Content-Type": "application/json", "x-requested-with": "slayer-admin" } });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && !["login", "me"].includes(p)) { $("#panel").hidden = true; $("#loginWrap").hidden = false; throw new Error("Session expired. Please log in again."); }
+  if (!r.ok) throw new Error(d.error || r.status); return d;
+}
+async function upload(file, folder) {
+  const r = await fetch("api/admin/upload?folder=" + folder + "&name=" + encodeURIComponent(file.name), { method: "POST", headers: { "x-requested-with": "slayer-admin", "Content-Type": file.type || "application/octet-stream" }, body: file });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || r.status); return d.path;
+}
+const icon = c => { const i = el("i"); i.className = "fa-solid " + c; return i; };
+const abtn = (txt, fn, cls, ic) => { const b = el("button", null, "a-btn " + (cls || "")); b.type = "button"; if (ic) b.append(icon(ic)); b.append(document.createTextNode(txt)); b.onclick = fn; return b; };
+const ib = (ic, title, fn, cls) => { const b = el("button", null, "ib " + (cls || "")); b.type = "button"; b.title = title; b.setAttribute("aria-label", title); b.append(icon(ic)); b.onclick = fn; return b; };
+const thumb = src => { const i = el("img", null, "th"); i.alt = ""; if (src) i.src = src; i.onerror = () => { i.style.visibility = "hidden"; }; return i; };
+const two = (a, b) => { const d = el("div", null, "two"); d.append(el("strong", a), el("span", b || "")); return d; };
+const acts = (...n) => { const d = el("div", null, "acts"); d.append(...n); return d; };
+const del = path => ib("fa-trash", "Delete", async () => { if (confirm("Delete this entry?")) { await api(path, { method: "DELETE" }); show(CUR); } }, "danger");
+function tbl(head, rows) {
+  const t = el("table", null, "tbl"), h = el("tr"); head.forEach(x => h.append(el("th", x))); t.append(el("thead")); t.firstChild.append(h);
+  const tb = el("tbody"); rows.forEach(r => { const tr = el("tr"); r.forEach(x => { const td = el("td"); td.append(x instanceof Node ? x : document.createTextNode(x ?? "")); tr.append(td); }); tb.append(tr); });
+  t.append(tb); const w = el("div", null, "card-t"); w.append(t); return w;
+}
+const field = (label, input, full) => { const d = el("div", null, "field" + (full ? " full" : "")); d.append(el("label", label), input); return d; };
+function openModal(node) { $("#mbody").replaceChildren(node); $("#modal").hidden = false; }
+function closeModal() { $("#modal").hidden = true; $("#mbody").replaceChildren(); }
+$("#mx").onclick = closeModal; $("#modal").onclick = e => { if (e.target.id === "modal") closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+const done = () => { closeModal(); show(CUR); };
+const footer = (msg, label) => { const w = el("div", null, "full btns2"); const s = abtn(label, null, "", "fa-check"); s.type = "submit"; w.append(s, abtn("Cancel", closeModal, "ghost"), msg); return w; };
+
+const PF = [["id", "ID (a-z, 0-9, -)"], ["name", "Name"], ["role", "Role"], ["sort", "Order (0,1,2...)"], ["img", "Card image path", 1], ["profile_img", "Profile image path", 1], ["uid", "UID"], ["real_name", "Real name"], ["city", "City"], ["state", "State"], ["quote", "Quote", 1], ["instagram", "Instagram URL", 1], ["youtube", "YouTube URL", 1], ["matches", "Matches"], ["kd", "K/D"], ["win_rate", "Win rate"]];
+function playerForm(p) {
+  const f = el("form", null, "mform"), I = {}, msg = el("p", null, "form-msg"); f.append(el("h2", p.id ? "Edit player" : "Add player", "mt full"));
+  PF.forEach(([k, l, full]) => { const i = el("input"); i.value = p[k] ?? ""; if (k === "id" && p.id) i.disabled = true; I[k] = i; f.append(field(l, i, full)); }); f.append(footer(msg, "Save player"));
+  f.onsubmit = async e => { e.preventDefault(); const b = {}; for (const k in I) b[k] = I[k].value;
+    try { await api("players/" + encodeURIComponent(b.id.toLowerCase()), { method: "PUT", body: JSON.stringify(b) }); done(); } catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } };
+  return f;
+}
+const ICONS = ["fa-trophy", "fa-medal", "fa-shield-halved", "fa-star", "fa-crown", "fa-fire"];
+function achForm(a) {
+  const f = el("form", null, "mform"), I = {}, photos = [...(a.photos || [])], msg = el("p", null, "form-msg"); f.append(el("h2", a.id ? "Edit achievement" : "Add achievement", "mt full"));
+  [["id", "ID (a-z, 0-9, -)"], ["title", "Title"], ["sub", "Subtitle (e.g. WEEKLY)"], ["year", "Year"], ["placement", "Placement"], ["sort", "Order (0,1,2...)"]].forEach(([k, l]) => { const i = el("input"); i.value = a[k] ?? ""; if (k === "id" && a.id) i.disabled = true; I[k] = i; f.append(field(l, i)); });
+  const sel = el("select"); ICONS.forEach(x => { const o = el("option", x); o.value = x; if (x === (a.icon || "fa-trophy")) o.selected = true; sel.append(o); }); I.icon = sel; f.append(field("Icon", sel));
+  const ta = el("textarea"); ta.rows = 3; ta.value = a.desc || ""; I.desc = ta; f.append(field("Description", ta, 1));
+  const list = el("div", null, "pgrid"), file = el("input"), pth = el("input"); file.type = "file"; file.accept = "image/*"; file.multiple = true; pth.placeholder = "or type an existing path: assets/images/photo.jpeg";
+  const draw = () => { list.replaceChildren(); photos.forEach((p, n) => { const c = el("div", null, "pitem"), im = el("img"); im.src = p; im.alt = ""; c.append(im, el("div", p.split("/").pop()), ib("fa-xmark", "Remove photo", () => { photos.splice(n, 1); draw(); }, "danger")); list.append(c); }); }; draw();
+  file.onchange = async () => { msg.className = "form-msg full"; msg.textContent = "Uploading..."; try { for (const x of file.files) photos.push(await upload(x, "achievements")); msg.textContent = ""; draw(); } catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } file.value = ""; };
+  const box = el("div"); box.append(list, file, pth, abtn("Add path", () => { if (pth.value.trim()) { photos.push(pth.value.trim()); pth.value = ""; draw(); } }, "ghost")); f.append(field("Photos (first photo is the cover)", box, 1)); f.append(footer(msg, "Save achievement"));
+  f.onsubmit = async e => { e.preventDefault(); const b = { photos }; for (const k in I) b[k] = I[k].value;
+    try { await api("achievements/" + encodeURIComponent(b.id.toLowerCase()), { method: "PUT", body: JSON.stringify(b) }); done(); } catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } };
+  return f;
+}
+function newsForm(n) {
+  const f = el("form", null, "mform"), I = {}, msg = el("p", null, "form-msg"); let image = n.image || ""; f.append(el("h2", n.id ? "Edit news" : "Add news", "mt full"));
+  [["title", "Title", 1], ["date", "Date (shown as written, e.g. December 1, 2026)", 1]].forEach(([k, l, full]) => { const i = el("input"); i.value = n[k] ?? ""; I[k] = i; f.append(field(l, i, full)); });
+  const ta = el("textarea"); ta.rows = 6; ta.value = n.body || ""; I.body = ta; f.append(field("Text", ta, 1));
+  const prev = el("img", null, "th"), file = el("input"), pth = el("input"); prev.style.cssText = "width:160px;height:160px;margin:8px 0"; file.type = "file"; file.accept = "image/*"; pth.placeholder = "or type an existing path: assets/images/photo.jpeg";
+  const sync = () => { prev.hidden = !image; if (image) prev.src = image; pth.value = image; };
+  file.onchange = async () => { msg.className = "form-msg full"; msg.textContent = "Uploading..."; try { image = await upload(file.files[0], "news"); msg.textContent = ""; sync(); } catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } };
+  pth.oninput = () => { image = pth.value.trim(); }; const box = el("div"); box.append(prev, file, pth, abtn("Remove image", () => { image = ""; sync(); }, "ghost")); f.append(field("Image (optional)", box, 1)); sync(); f.append(footer(msg, "Save news"));
+  f.onsubmit = async e => { e.preventDefault(); const b = { image }; for (const k in I) b[k] = I[k].value;
+    try { await api(n.id ? "news/" + n.id : "news", { method: n.id ? "PUT" : "POST", body: JSON.stringify(b) }); done(); } catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } };
+  return f;
+}
+const TITLES = { applications: "Applications", messages: "Messages", news: "News", achievements: "Achievements", players: "Players" };
+const ADD = { news: () => openModal(newsForm({})), achievements: () => openModal(achForm({})), players: () => openModal(playerForm({})) };
+const RENDER = {
+  applications: d => tbl(["Date", "Applicant", "Role", "Experience", "Status", ""], d.map(a => {
+    const sel = el("select", null, "st st-" + a.status); ["new", "reviewing", "accepted", "rejected"].forEach(s => { const o = el("option", s); o.value = s; if (s === a.status) o.selected = true; sel.append(o); }); sel.dataset.prev = a.status;
+    sel.onchange = async () => {
+      if (sel.value === "accepted" && !confirm("Mark " + a.name + " as accepted and email the trial-selection message to " + a.email + "?")) { sel.value = sel.dataset.prev; return; }
+      try { const r = await api("applications/" + a.id, { method: "PATCH", body: JSON.stringify({ status: sel.value }) }); sel.dataset.prev = sel.value; sel.className = "st st-" + sel.value; const m = r.mail;
+        if (m) alert(m.status === "sent" ? "Email sent to " + a.email : m.status === "already_sent" ? "Status saved. The email was already sent earlier." : m.status === "not_configured" ? "Status saved, but email is NOT set up yet (see MAIL in server/settings.js). No email was sent." : "Status saved, but the email failed: " + m.error);
+      } catch (er) { alert(er.message); sel.value = sel.dataset.prev; } };
+    const ex = el("div", a.experience, "wrapc"); return [a.created_at, two(a.name + " (" + a.ign + ")", a.email), a.role, ex, sel, acts(del("applications/" + a.id))]; })),
+  messages: d => tbl(["Date", "From", "Subject", "Message", ""], d.map(m => [m.created_at, two(m.name, m.email), m.subject, el("div", m.message, "wrapc"), acts(del("messages/" + m.id))])),
+  news: d => tbl(["", "Title", "Date", ""], d.map(n => [thumb(n.image), two(n.title, (n.body || "").slice(0, 70)), n.date, acts(ib("fa-pen", "Edit", () => openModal(newsForm(n))), del("news/" + n.id))])),
+  achievements: d => tbl(["", "Achievement", "Year", "Photos", "Order", ""], d.map(a => [thumb(a.photos[0]), two(a.title, a.sub), a.year, el("span", a.photos.length + "", "pill"), a.sort, acts(ib("fa-pen", "Edit", () => openModal(achForm(a))), del("achievements/" + a.id))])),
+  players: d => tbl(["", "", "Player", "Role", ""], d.map((p, i) => {
+    return [icon("fa-grip-vertical grip"), thumb(p.img), two(p.name, p.id), p.role, acts(ib("fa-pen", "Edit", () => openModal(playerForm(p))), del("players/" + p.id))]; }))
+};
+function dragSort(node, ids, save) {
+  const rows = [...node.querySelectorAll("tbody tr")]; let from = null; const clear = () => rows.forEach(r => r.classList.remove("over"));
+  rows.forEach((tr, i) => { tr.draggable = true; tr.classList.add("drag");
+    tr.ondragstart = e => { from = i; tr.classList.add("dragging"); if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(i)); } };
+    tr.ondragend = () => { tr.classList.remove("dragging"); clear(); };
+    tr.ondragover = e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "move"; rows.forEach(r => r.classList.toggle("over", r === tr && i !== from)); };
+    tr.ondrop = async e => { e.preventDefault(); clear(); if (from === null || from === i) return; const a = [...ids], [m] = a.splice(from, 1); a.splice(i, 0, m); from = null;
+      try { await save(a); } catch (er) { alert(er.message); } };
+  });
+}
+async function uploadVideo(file) {
+  const r = await fetch("api/admin/upload-video?name=" + encodeURIComponent(file.name), { method: "POST", headers: { "x-requested-with": "slayer-admin", "Content-Type": file.type || "application/octet-stream" }, body: file });
+  const d = await r.json().catch(() => ({})); if (r.status === 413) throw new Error("Video is too large (max 100 MB). Use a YouTube link instead."); if (!r.ok) throw new Error(d.error || r.status); return d.path;
+}
+const ytThumb = u => { const x = String(u || "").match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/); return x ? "https://i.ytimg.com/vi/" + x[1] + "/default.jpg" : ""; };
+function mediaForm(m, type) {
+  const f = el("form", null, "mform"), msg = el("p", null, "form-msg"), isP = type === "photo"; let url = m.url || "", thumb = m.thumb || "";
+  const err = e => { msg.className = "form-msg bad full"; msg.textContent = e.message; }, working = t => { msg.className = "form-msg full"; msg.textContent = t; };
+  f.append(el("h2", (m.id ? "Edit " : "Add ") + type, "mt full"));
+  const ti = el("input"); ti.value = m.title || ""; f.append(field("Title", ti, 1));
+  const ca = el("textarea"); ca.rows = 3; ca.value = m.caption || ""; f.append(field("Caption / description (optional)", ca, 1));
+  if (isP) {
+    const prev = el("img", null, "th"), fi = el("input"), b = el("div"); prev.style.cssText = "width:160px;height:120px;margin-bottom:8px"; prev.src = url; fi.type = "file"; fi.accept = "image/*";
+    fi.onchange = async () => { working("Uploading..."); try { url = await upload(fi.files[0], "gallery"); prev.src = url; msg.textContent = ""; } catch (e) { err(e); } };
+    b.append(prev, fi); f.append(field("Image (choose a file to replace it)", b, 1));
+  } else {
+    const ui = el("input"), vf = el("input"), b = el("div"); ui.value = url; ui.placeholder = "YouTube link, e.g. https://www.youtube.com/watch?v=..."; ui.oninput = () => { url = ui.value.trim(); };
+    vf.type = "file"; vf.accept = "video/mp4,video/webm"; vf.onchange = async () => { working("Uploading video... this can take a minute."); try { url = await uploadVideo(vf.files[0]); ui.value = url; msg.textContent = ""; } catch (e) { err(e); } vf.value = ""; };
+    b.append(ui, el("p", "or upload an MP4 / WEBM file (max 100 MB):", "muted"), vf); f.append(field("Video source", b, 1));
+    const tp = el("img", null, "th"), tf = el("input"), tb = el("div"); tp.style.cssText = "width:160px;height:90px;margin:8px 0"; tf.type = "file"; tf.accept = "image/*";
+    const sync = () => { tp.hidden = !thumb; if (thumb) tp.src = thumb; };
+    tf.onchange = async () => { working("Uploading..."); try { thumb = await upload(tf.files[0], "gallery"); sync(); msg.textContent = ""; } catch (e) { err(e); } };
+    tb.append(tp, tf, abtn("Remove thumbnail", () => { thumb = ""; sync(); }, "ghost")); f.append(field("Thumbnail (optional; YouTube videos use their own)", tb, 1)); sync();
+  }
+  f.append(footer(msg, "Save"));
+  f.onsubmit = async e => { e.preventDefault(); const body = { type, title: ti.value, caption: ca.value, url, thumb };
+    try { await api(m.id ? "media/" + m.id : "media", { method: m.id ? "PUT" : "POST", body: JSON.stringify(body) }); done(); } catch (er) { err(er); } };
+  return f;
+}
+function photoBulkForm() {
+  const f = el("form", null, "mform"), msg = el("p", null, "form-msg"), fi = el("input"), ca = el("input"); f.append(el("h2", "Add photos", "mt full"));
+  fi.type = "file"; fi.accept = "image/*"; fi.multiple = true; f.append(field("Choose photos (you can select many at once)", fi, 1));
+  ca.placeholder = "e.g. Ahmedabad LAN 2026"; f.append(field("Title for all selected photos (optional)", ca, 1)); f.append(footer(msg, "Upload photos"));
+  f.onsubmit = async e => { e.preventDefault(); const files = [...fi.files].reverse(); if (!files.length) { msg.className = "form-msg bad full"; msg.textContent = "Choose at least one photo."; return; } let ok = 0;
+    try { for (const x of files) { msg.className = "form-msg full"; msg.textContent = "Uploading " + (ok + 1) + " of " + files.length + "..."; const url = await upload(x, "gallery"); await api("media", { method: "POST", body: JSON.stringify({ type: "photo", title: ca.value, caption: "", url, thumb: "" }) }); ok++; } done(); }
+    catch (er) { msg.className = "form-msg bad full"; msg.textContent = (ok ? ok + " uploaded. " : "") + er.message; } };
+  return f;
+}
+const ago = s => (s || "").slice(0, 10);
+const vtbl = (d, type) => tbl(["", type === "video" ? "Video" : "Highlight", "Source", "Added", ""], d.map(m => [thumb(m.thumb || ytThumb(m.url)), two(m.title || "(no title)", m.caption), el("span", /^https:/.test(m.url) ? "YouTube" : "Uploaded file", "pill"), ago(m.created_at), acts(ib("fa-pen", "Edit", () => openModal(mediaForm(m, type))), del("media/" + m.id))]));
+async function accountForm() {
+  const box = el("div"), f = el("form", null, "mform"), msg = el("p", null, "form-msg full"), I = {}; box.style.cssText = "background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px;max-width:560px";
+  let me = ""; try { me = (await api("me")).email; } catch (e) {}
+  f.append(el("h2", "Login details", "mt full"), el("p", "To change your email or password, confirm your current password first. Leave the new password empty to change only the email.", "muted full"));
+  [["email", "Email", "email", me, "username"], ["currentPassword", "Current password", "password", "", "current-password"], ["newPassword", "New password (min 10 characters)", "password", "", "new-password"], ["repeatPassword", "Repeat new password", "password", "", "new-password"]].forEach(([k, l, type, val, ac]) => {
+    const i = el("input"); i.type = type; i.value = val; i.autocomplete = ac; I[k] = i; f.append(field(l, i, 1)); });
+  const w = el("div", null, "full btns2"), s = abtn("Save changes", null, "", "fa-check"); s.type = "submit"; w.append(s); f.append(w, msg);
+  f.onsubmit = async e => { e.preventDefault(); const b = {}; for (const k in I) b[k] = I[k].value; msg.className = "form-msg full"; msg.textContent = "Saving...";
+    try { const d = await api("account", { method: "POST", body: JSON.stringify(b) }); $("#who").textContent = "Signed in as " + d.email; ["currentPassword", "newPassword", "repeatPassword"].forEach(k => I[k].value = ""); msg.className = "form-msg ok full"; msg.textContent = "Saved. Use the new details next time you log in."; }
+    catch (er) { msg.className = "form-msg bad full"; msg.textContent = er.message; } };
+  box.append(f); return box;
+}
+Object.assign(TITLES, { photos: "Photos", videos: "Videos", highlights: "Highlights", account: "Account" });
+Object.assign(ADD, { photos: () => openModal(photoBulkForm()), videos: () => openModal(mediaForm({}, "video")), highlights: () => openModal(mediaForm({}, "highlight")) });
+Object.assign(RENDER, {
+  photos: d => tbl(["", "Photo", "Added", ""], d.map(m => [thumb(m.url), two(m.title || "(no title)", m.caption), ago(m.created_at), acts(ib("fa-pen", "Edit", () => openModal(mediaForm(m, "photo"))), del("media/" + m.id))])),
+  videos: d => vtbl(d, "video"), highlights: d => vtbl(d, "highlight")
+});
+const PATHS = { photos: "media?type=photo", videos: "media?type=video", highlights: "media?type=highlight" }, EXPORTS = { photos: "media", videos: "media", highlights: "media" };
+const DRAG = { players: "players-order", achievements: "achievements-order", photos: "media-order", videos: "media-order", highlights: "media-order" };
+async function dl(tab) {
+  const r = await fetch("api/admin/export/" + (EXPORTS[tab] || tab)); if (!r.ok) return alert("Download failed.");
+  const a = el("a"); a.href = URL.createObjectURL(await r.blob()); a.download = "slayer-" + tab + ".csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+async function show(tab) {
+  CUR = tab; document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const v = $("#view"), tools = $("#tools"); v.replaceChildren(el("p", "Loading...", "muted")); tools.replaceChildren(); $("#title").textContent = TITLES[tab];
+  if (tab === "account") { v.replaceChildren(await accountForm()); return; }
+  try {
+    const d = await api(PATHS[tab] || tab); $("#title").textContent = TITLES[tab] + " \u00b7 " + d.length;
+    if (ADD[tab]) tools.append(abtn("Add", ADD[tab], "", "fa-plus")); tools.append(abtn("Download CSV", () => dl(tab), "ghost", "fa-download"));
+    if (DRAG[tab] && d.length > 1) tools.prepend(el("span", "Drag rows to reorder", "hint"));
+    const node = d.length ? RENDER[tab](d) : el("div", "Nothing here yet.", "empty");
+    if (DRAG[tab] && d.length > 1) dragSort(node, d.map(x => x.id), async ids => { await api(DRAG[tab], { method: "POST", body: JSON.stringify({ ids }) }); show(tab); });
+    v.replaceChildren(node);
+  } catch (e) { v.replaceChildren(el("div", e.message, "empty")); }
+}
+function enter(email) { $("#loginWrap").hidden = true; $("#panel").hidden = false; $("#who").textContent = email ? "Signed in as " + email : ""; show(CUR); }
+$("#logout").onclick = () => api("logout", { method: "POST" }).catch(() => {}).finally(() => location.reload());
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => show(b.dataset.tab));
+$("#login").onsubmit = async e => {
+  e.preventDefault(); const msg = $("#lmsg"); msg.className = "form-msg"; msg.textContent = "Signing in...";
+  try { const d = await api("login", { method: "POST", body: JSON.stringify({ email: $("#em").value, password: $("#pw").value }) }); $("#pw").value = ""; msg.textContent = ""; enter(d.email); }
+  catch (er) { msg.className = "form-msg bad"; msg.textContent = er.message; }
+};
+function view(v) { $("#login").hidden = $("#alt").hidden = v !== "login"; $("#forgot").hidden = v !== "forgot"; $("#reset").hidden = v !== "reset"; }
+$("#toForgot").onclick = e => { e.preventDefault(); $("#fem").value = $("#em").value; view("forgot"); };
+$("#toLogin").onclick = e => { e.preventDefault(); view("login"); };
+$("#forgot").onsubmit = async e => {
+  e.preventDefault(); const m = $("#fmsg"); m.className = "form-msg"; m.textContent = "Sending...";
+  try { const d = await api("forgot", { method: "POST", body: JSON.stringify({ email: $("#fem").value }) }); m.className = "form-msg ok"; m.textContent = d.message; }
+  catch (er) { m.className = "form-msg bad"; m.textContent = er.message; }
+};
+const resetToken = (location.hash.match(/^#reset=([0-9a-f]{64})$/) || [])[1];
+if (resetToken) { view("reset"); history.replaceState(null, "", location.pathname); }
+$("#reset").onsubmit = async e => {
+  e.preventDefault(); const m = $("#rmsg"); m.className = "form-msg"; m.textContent = "Saving...";
+  try { await api("reset", { method: "POST", body: JSON.stringify({ token: resetToken, newPassword: $("#rp1").value, repeatPassword: $("#rp2").value }) });
+    m.className = "form-msg ok"; m.textContent = "Password changed. You can log in now."; $("#rp1").value = $("#rp2").value = ""; setTimeout(() => { view("login"); $("#lmsg").className = "form-msg ok"; $("#lmsg").textContent = "Log in with your new password."; }, 1500); }
+  catch (er) { m.className = "form-msg bad"; m.textContent = er.message; }
+};
+api("me").then(d => enter(d.email)).catch(() => {});
+</script></body></html>
